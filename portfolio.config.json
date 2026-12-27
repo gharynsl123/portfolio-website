@@ -1,0 +1,10 @@
+{
+  "githubUsername": "gharynsl123",
+  "excludeForks": true,
+  "excludeRepos": ["gharynsl123"],
+  "projectsBatchSize": 12,
+  "formProvider": "mailto",
+  "formEndpoint": "",
+  "formAccessKey": "",
+  "contactEmail": "persolna1243@gmail.com"
+}
