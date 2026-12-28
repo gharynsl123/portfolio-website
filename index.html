@@ -1154,10 +1154,8 @@
         <div class="skeleton-card"><div class="skeleton sk-icon"></div><div class="skeleton sk-line mid"></div><div class="skeleton sk-line"></div><div class="skeleton sk-line"></div><div class="skeleton sk-line short"></div></div>
       </div>
 
-      <div class="projects-sentinel" id="projectsSentinel" aria-hidden="true"></div>
       <div class="projects-loadmore" id="projectsLoadMore" style="display:none;">
-        <button class="loadmore-btn" id="loadMoreBtn" type="button" data-en="Load more projects" data-id="Muat proyek lainnya">Load more projects</button>
-        <span class="loadmore-hint" data-en="Scrolling loads more automatically" data-id="Gulir ke bawah untuk memuat otomatis">Scrolling loads more automatically</span>
+        <button class="loadmore-btn" id="loadMoreBtn" type="button" data-en="Show more" data-id="Tampilkan lebih banyak">Show more</button>
       </div>
     </div>
   </section>
@@ -1349,7 +1347,7 @@
     const DEFAULT_CONFIG = {
       githubUsername: 'gharynsl123',
       excludeForks: false,
-      excludeRepos: ['gharynsl123', 'gharynsl123.github.io'],
+      excludeRepos: ['gharynsl123', 'gharynsl123.github.io', 'portfolio-website'],
       projectsBatchSize: 12,
       formProvider: 'mailto', // 'mailto' | 'formspree' | 'web3forms' | 'custom'
       formEndpoint: '',       // Formspree: 'https://formspree.io/f/YOUR_FORM_ID'
@@ -1536,14 +1534,13 @@
     // ==========================================================
     const projectsGrid = $('#projectsGrid');
     const projectsCount = $('#projectsCount');
-    const projectsSentinel = $('#projectsSentinel');
     const loadMoreBox = $('#projectsLoadMore');
     const loadMoreBtn = $('#loadMoreBtn');
     let allRepos = [];
     let filteredRepos = [];
     let visibleCount = 0;
     let activeFilter = 'all';
-    let loading = false;
+    let expanded = false;
 
     const LANG_COLORS = {
       JavaScript: '#f1e05a', TypeScript: '#3178c6', PHP: '#4F5D95',
@@ -1593,12 +1590,21 @@
       });
     }
 
-    function applyFilter() {
+    function initialLimit() {
+      return Math.max(3, Number(CONFIG.projectsInitialCount) || 9);
+    }
+
+    function batchSize() {
+      return Math.max(6, Number(CONFIG.projectsBatchSize) || 9);
+    }
+
+    function applyFilter({ keepExpanded = false } = {}) {
       filteredRepos = allRepos.filter(r => {
         if (activeFilter === 'all') return true;
         if (activeFilter === 'featured') return Boolean(r.featured);
         return r._category === activeFilter;
       });
+      expanded = keepExpanded && filteredRepos.length > initialLimit();
       visibleCount = 0;
       projectsGrid.innerHTML = '';
       appendBatch();
@@ -1646,32 +1652,57 @@
         ? `Menampilkan <strong>${shown}</strong> dari <strong>${total}</strong> repository · <strong>${featured}</strong> featured`
         : `Showing <strong>${shown}</strong> of <strong>${total}</strong> repositories · <strong>${featured}</strong> featured`;
       projectsCount.innerHTML = label;
-      loadMoreBox.style.display = shown < total ? 'flex' : 'none';
-      loadMoreBtn.textContent = currentLang === 'id' ? 'Muat proyek lainnya' : 'Load more projects';
-      loadMoreBtn.disabled = loading;
+
+      const canToggle = total > initialLimit();
+      loadMoreBox.style.display = canToggle ? 'flex' : 'none';
+      if (!canToggle) return;
+
+      const hasMore = shown < total;
+      if (hasMore) {
+        loadMoreBtn.textContent = currentLang === 'id' ? 'Tampilkan lebih banyak' : 'Show more';
+        loadMoreBtn.setAttribute('aria-expanded', 'false');
+      } else {
+        loadMoreBtn.textContent = currentLang === 'id' ? 'Tampilkan lebih sedikit' : 'Show less';
+        loadMoreBtn.setAttribute('aria-expanded', 'true');
+      }
     }
 
     function appendBatch() {
-      const size = Math.max(6, Number(CONFIG.projectsBatchSize) || 12);
-      const next = filteredRepos.slice(visibleCount, visibleCount + size);
+      const target = expanded ? filteredRepos.length : Math.min(initialLimit(), filteredRepos.length);
+      const next = filteredRepos.slice(visibleCount, target);
       if (!next.length) {
         renderProjectCounts();
         return;
       }
-      const html = next.map(buildProjectCard).join('');
-      projectsGrid.insertAdjacentHTML('beforeend', html);
+      projectsGrid.insertAdjacentHTML('beforeend', next.map(buildProjectCard).join(''));
       visibleCount += next.length;
       renderProjectCounts();
     }
 
-    const sentinelObserver = new IntersectionObserver((entries) => {
-      if (entries.some(e => e.isIntersecting) && visibleCount < filteredRepos.length && !loading) {
-        appendBatch();
+    function collapseToInitial() {
+      expanded = false;
+      const keep = initialLimit();
+      const cards = Array.from(projectsGrid.children);
+      cards.slice(keep).forEach(card => card.remove());
+      visibleCount = Math.min(keep, cards.length);
+      renderProjectCounts();
+      const section = document.getElementById('projects');
+      if (section && typeof section.scrollIntoView === 'function') {
+        section.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
       }
-    }, { rootMargin: '200px 0px' });
+    }
 
-    loadMoreBtn.addEventListener('click', appendBatch);
-    sentinelObserver.observe(projectsSentinel);
+    loadMoreBtn.addEventListener('click', () => {
+      if (visibleCount < filteredRepos.length) {
+        expanded = true;
+        const next = filteredRepos.slice(visibleCount, Math.min(visibleCount + batchSize(), filteredRepos.length));
+        projectsGrid.insertAdjacentHTML('beforeend', next.map(buildProjectCard).join(''));
+        visibleCount += next.length;
+        renderProjectCounts();
+      } else {
+        collapseToInitial();
+      }
+    });
 
     function showProjectsError(message) {
       projectsGrid.innerHTML = `
@@ -1681,6 +1712,7 @@
           <p style="margin-top:0.75rem;"><a href="https://github.com/${encodeURIComponent(CONFIG.githubUsername)}" target="_blank" rel="noopener" style="color:var(--teal); font-weight:600;">${currentLang === 'id' ? 'Buka profil GitHub →' : 'Open GitHub profile →'}</a></p>
         </div>`;
       projectsCount.textContent = '';
+      loadMoreBox.style.display = 'none';
     }
 
     function normalizeRepos(repos, starredSet) {
@@ -1698,8 +1730,6 @@
       const profileLink = $('#githubProfileLink');
       if (profileLink) profileLink.href = `https://github.com/${encodeURIComponent(username)}`;
 
-      // 1) Primary: pre-generated projects.json (from GitHub Action, no token exposed)
-      // 2) Fallback: public GitHub API (no token needed for public repos)
       let repos = null;
       let profile = null;
 
@@ -1729,7 +1759,6 @@
         }
       }
 
-      // Live starred check (public data, no token) so starring a repo updates Featured immediately.
       let starredSet = null;
       try {
         const sRes = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}/starred?per_page=100`);
@@ -1743,9 +1772,7 @@
 
       allRepos = normalizeRepos(repos, starredSet);
       const stat = $('#repoCountStat');
-      const total = profile && typeof profile.public_repos === 'number'
-        ? profile.public_repos
-        : allRepos.length;
+      const total = profile && typeof profile.public_repos === 'number' ? profile.public_repos : allRepos.length;
       if (stat.dataset.count) {
         stat.dataset.count = String(total);
         stat.textContent = String(total);
