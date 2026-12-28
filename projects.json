@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T04:01:10.589Z",
+  "generatedAt": "2026-12-28T06:51:11.038Z",
   "username": "gharynsl123",
   "profile": {
     "name": "Ananda Gharyn",
@@ -10,7 +10,7 @@
     "followers": 28
   },
   "totalCount": 83,
-  "featuredCount": 7,
+  "featuredCount": 6,
   "repos": [
     {
       "name": "PhoneMirror",
@@ -25,23 +25,6 @@
       "pushed_at": "2026-12-25T06:49:19Z",
       "updated_at": "2026-12-27T15:34:26Z",
       "created_at": "2026-12-25T06:38:48Z",
-      "fork": false,
-      "archived": false,
-      "featured": true
-    },
-    {
-      "name": "absensi-web",
-      "full_name": "gharynsl123/absensi-web",
-      "description": "",
-      "html_url": "https://github.com/gharynsl123/absensi-web",
-      "homepage": "",
-      "language": "PHP",
-      "topics": [],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "pushed_at": "2026-12-23T08:07:34Z",
-      "updated_at": "2026-12-27T15:34:29Z",
-      "created_at": "2026-11-04T08:04:59Z",
       "fork": false,
       "archived": false,
       "featured": true
@@ -141,9 +124,26 @@
       "topics": [],
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-28T04:00:51Z",
+      "pushed_at": "2026-12-28T04:25:52Z",
       "updated_at": "2026-12-28T03:24:19Z",
       "created_at": "2026-06-08T03:14:13Z",
+      "fork": false,
+      "archived": false,
+      "featured": false
+    },
+    {
+      "name": "absensi-web",
+      "full_name": "gharynsl123/absensi-web",
+      "description": "",
+      "html_url": "https://github.com/gharynsl123/absensi-web",
+      "homepage": "",
+      "language": "PHP",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-23T08:07:34Z",
+      "updated_at": "2026-12-28T04:24:38Z",
+      "created_at": "2026-11-04T08:04:59Z",
       "fork": false,
       "archived": false,
       "featured": false
