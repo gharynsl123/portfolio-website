@@ -416,13 +416,16 @@
     #contact .section-desc { margin: 0 auto; }
     .contact-profile {
       width: 112px; height: 112px; border-radius: 50%; margin: 2rem auto 2.25rem;
-      padding: 4px; background: var(--surface); border: 1px solid var(--sand);
-      box-shadow: 0 12px 28px rgba(45,106,106,0.12);
+      background: var(--surface);
+      box-shadow: 0 0 0 1px var(--sand), 0 12px 28px rgba(45,106,106,0.12);
       display: flex; align-items: center; justify-content: center;
-      position: relative; overflow: hidden;
+      position: relative; overflow: hidden; isolation: isolate;
     }
     .contact-profile img {
-      width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
+      width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; object-position: 56% 42%;
+      transform: scale(1.28); transform-origin: 58% 43%;
+      display: block;
     }
     .contact-profile-fallback {
       width: 100%; height: 100%; border-radius: 50%;
@@ -1228,7 +1231,7 @@
       </div>
 
       <div class="contact-profile reveal delay-1">
-        <img id="contactAvatar" src="https://avatars.githubusercontent.com/u/57610449?v=4" alt="Ananda Gharyn Sinulingga" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')" />
+        <img id="contactAvatar" src="images/pp2.jpeg" alt="Ananda Gharyn Sinulingga" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')" />
         <div class="contact-profile-fallback" aria-hidden="true">AG</div>
       </div>
 
@@ -1278,7 +1281,7 @@
 
   <footer>
     <div class="footer-inner">
-      <p>© <span id="year"></span> Ananda Gharyn Sinulingga. <span data-en="Built with care in Bekasi." data-id="Dibuat dengan sepenuh hati di Bekasi.">Built with care in Bekasi.</span></p>
+      <p>© <span id="year"></span> Ananda Gharyn Sinulingga.</p>
       <div class="footer-links">
         <a href="https://github.com/gharynsl123" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/gharyn-s/" target="_blank" rel="noopener">LinkedIn</a>
@@ -1717,10 +1720,6 @@
       } catch (_) {}
 
       allRepos = normalizeRepos(repos, starredSet);
-      const contactAvatar = $('#contactAvatar');
-      if (contactAvatar && profile && profile.avatar_url) {
-        contactAvatar.src = profile.avatar_url;
-      }
       const stat = $('#repoCountStat');
       const total = profile && typeof profile.public_repos === 'number' ? profile.public_repos : allRepos.length;
       if (stat.dataset.count) {
