@@ -409,59 +409,52 @@
     .cert-divider { height: 1px; background: #eee7dc; margin: 0.2rem 0; }
 
     /* CONTACT */
-    #contact { background: var(--bg); }
-    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2.5rem; align-items: start; }
-    .contact-copy p { color: var(--slate); line-height: 1.85; margin-bottom: 1.5rem; font-size: 0.96rem; }
-    .contact-cards { display: flex; flex-direction: column; gap: 0.85rem; }
-    .contact-card {
-      display: flex; align-items: center; gap: 1rem; padding: 1rem 1.1rem;
-      background: var(--surface); border: 1px solid var(--sand); border-radius: 14px;
-      text-decoration: none; transition: all .22s;
+    #contact { background: var(--bg); text-align: center; }
+    #contact .section-head { max-width: 640px; margin: 0 auto; }
+    #contact .section-label { justify-content: center; }
+    #contact .section-label::after { content:''; width: 26px; height: 2px; background: var(--accent); border-radius: 2px; }
+    #contact .section-desc { margin: 0 auto; }
+    .contact-profile {
+      width: 112px; height: 112px; border-radius: 50%; margin: 2rem auto 2.25rem;
+      padding: 4px; background: var(--surface); border: 1px solid var(--sand);
+      box-shadow: 0 12px 28px rgba(45,106,106,0.12);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
     }
-    .contact-card:hover { transform: translateX(4px); border-color: #c9dddb; box-shadow: 0 6px 18px rgba(45,106,106,0.07); }
-    .contact-card.static:hover { transform: none; box-shadow: none; border-color: var(--sand); }
-    .contact-icon {
-      width: 42px; height: 42px; border-radius: 12px; background: var(--teal-soft); color: var(--teal);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    .contact-profile img {
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
     }
-    .contact-icon svg { width: 19px; height: 19px; }
-    .contact-label { display: block; font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 0.15rem; }
-    .contact-value { font-size: 0.9rem; color: var(--ink); font-weight: 500; word-break: break-word; }
-    .contact-form {
-      background: var(--surface); border: 1px solid var(--sand); border-radius: 20px; padding: 1.75rem;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+    .contact-profile-fallback {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal) 0%, #5a9a96 100%);
+      color: #fff; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700;
+      display: none; align-items: center; justify-content: center;
     }
-    .form-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.35rem; }
-    .form-sub { color: var(--muted); font-size: 0.84rem; margin-bottom: 1.25rem; line-height: 1.6; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-    .field { margin-bottom: 1rem; }
-    .field label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--slate); margin-bottom: 0.45rem; letter-spacing: 0.04em; text-transform: uppercase; }
-    .field input, .field textarea {
-      width: 100%; padding: 0.8rem 0.95rem; border-radius: 10px; border: 1.5px solid #e6ddd0;
-      background: #fcfaf7; color: var(--ink); font: inherit; font-size: 0.92rem;
-      outline: none; transition: all .2s; resize: vertical;
+    .contact-profile.is-fallback img { display: none; }
+    .contact-profile.is-fallback .contact-profile-fallback { display: flex; }
+    .contact-circles {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem;
+      max-width: 840px; margin: 0 auto; align-items: start;
     }
-    .field input:focus, .field textarea:focus { border-color: #8fbab7; background: #fff; box-shadow: 0 0 0 4px rgba(45,106,106,0.06); }
-    .field textarea { min-height: 130px; }
-    .form-submit {
-      width: 100%; padding: 0.9rem 1rem; border: none; border-radius: 10px;
-      background: var(--teal); color: #fff; font-size: 0.92rem; font-weight: 700;
-      cursor: pointer; transition: all .25s; box-shadow: 0 8px 18px rgba(45,106,106,0.2);
+    .contact-item {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 0.75rem; text-decoration: none; color: inherit; padding: 0.5rem 0.25rem;
     }
-    .form-submit:hover { background: var(--teal-dark); transform: translateY(-1px); }
-    .form-note { margin-top: 0.75rem; font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
-    .copy-email {
-      margin-left: 0.4rem; padding: 0.2rem 0.55rem; border-radius: 6px;
-      border: 1px solid var(--sand); background: #fcfaf7; color: var(--teal);
-      font-size: 0.7rem; font-weight: 700; cursor: pointer; transition: all .2s;
+    .contact-circle {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--surface); border: 1.5px solid var(--sand); color: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px rgba(26,35,50,0.05);
+      transition: all var(--transition);
     }
-    .copy-email:hover { background: var(--teal-soft); border-color: #bfd6d4; }
-    .status-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
-    .status-actions a, .status-actions button {
-      font: inherit; font-size: 0.78rem; font-weight: 700; color: inherit;
-      background: transparent; border: 1px solid currentColor; border-radius: 8px;
-      padding: 0.35rem 0.7rem; text-decoration: none; cursor: pointer;
+    .contact-circle svg { width: 24px; height: 24px; }
+    a.contact-item:hover .contact-circle {
+      background: var(--teal); color: #fff; border-color: var(--teal);
+      transform: translateY(-4px); box-shadow: var(--shadow-hover);
     }
+    .contact-label { display: block; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 0.15rem; }
+    .contact-value { display: block; font-size: 0.88rem; color: var(--ink); font-weight: 500; word-break: break-word; line-height: 1.45; transition: color .2s; }
+    a.contact-item:hover .contact-value { color: var(--teal); }
 
     /* FOOTER */
     footer {
@@ -473,9 +466,14 @@
       gap: 1rem; align-items: center; flex-wrap: wrap;
     }
     .footer-inner a { color: var(--teal); text-decoration: none; font-weight: 600; }
-    .footer-links { display: flex; gap: 1rem; }
-    .footer-links a { color: var(--muted); font-weight: 500; }
+    .footer-links { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); font-weight: 500; transition: color .2s; }
     .footer-links a:hover { color: var(--teal); }
+    .footer-links a.back-to-top {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      color: var(--teal); font-weight: 600;
+    }
+    .footer-links a.back-to-top:hover { color: var(--teal-dark); }
 
     /* REVEAL */
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
@@ -487,7 +485,7 @@
     /* RESPONSIVE */
     @media (max-width: 1020px) {
       .projects-grid { grid-template-columns: repeat(2, 1fr); }
-      .skills-wrap, .edu-cert-grid, .contact-grid, .about-grid { grid-template-columns: 1fr; }
+      .skills-wrap, .edu-cert-grid, .about-grid { grid-template-columns: 1fr; }
       .soft-skills-card { position: static; }
     }
     @media (max-width: 860px) {
@@ -496,23 +494,26 @@
       .nav-links { display: none; }
       .nav-burger { display: inline-flex; }
     }
+    @media (max-width: 760px) {
+      .contact-circles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+    }
     @media (max-width: 680px) {
       section { padding: 4.25rem 5vw; }
       .projects-grid { grid-template-columns: 1fr; }
-      .about-highlights, .form-row, .hero-stats { grid-template-columns: 1fr; }
+      .about-highlights, .hero-stats { grid-template-columns: 1fr; }
       .hero-stats { grid-template-columns: repeat(3, 1fr); }
       .hero-name { font-size: 2.35rem; }
       .timeline { padding-left: 1.6rem; }
       .timeline-dot { left: -1.6rem; }
     }
     @media (max-width: 420px) {
-      .hero-stats { grid-template-columns: 1fr; }
+      .hero-stats, .contact-circles { grid-template-columns: 1fr; }
       .btn { width: 100%; justify-content: center; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .project-card:hover, .timeline-card:hover, .btn:hover, .contact-card:hover { transform: none; }
+      .project-card:hover, .timeline-card:hover, .btn:hover, a.contact-item:hover .contact-circle { transform: none; }
       .skeleton { animation: none; }
     }
 
@@ -643,18 +644,6 @@
     .loadmore-btn:hover { background: var(--teal-soft); border-color: var(--teal); }
     .loadmore-hint { font-size: 0.76rem; color: var(--muted); }
 
-    /* ── CONTACT FORM STATUS ── */
-    .form-status {
-      display: none; margin-top: 0.9rem; padding: 0.85rem 1rem; border-radius: 10px;
-      font-size: 0.85rem; line-height: 1.6; font-weight: 500;
-    }
-    .form-status.show { display: block; }
-    .form-status.success { background: #edf7f0; color: #2b7048; border: 1px solid #cde7d6; }
-    .form-status.error { background: #fff4f2; color: #a1483a; border: 1px solid #f2d5cf; }
-    .form-status.info { background: #f6f1e8; color: #8a6239; border: 1px solid #e8d9c3; }
-    .form-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
-    .honey-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
-
 
     @media (max-width: 900px) {
       .story-layout { grid-template-columns: 1fr; gap: 1rem; }
@@ -749,7 +738,7 @@
       <div class="hero-card reveal delay-2">
         <div class="avatar" aria-hidden="true">AG</div>
         <h3>Ananda Gharyn Sinulingga</h3>
-        <p class="card-role" data-en="Full-Stack Web Developer" data-id="Full-Stack Web Developer">Full-Stack Web Developer</p>
+        <p class="card-role" data-en="Software Engineer" data-id="Software Engineer">Software Engineer</p>
         <div class="hero-stats">
           <div class="stat">
             <span class="stat-num">2+</span>
@@ -1233,81 +1222,55 @@
       <div class="section-head reveal">
         <div class="section-label" data-en="Contact" data-id="Kontak">Contact</div>
         <h2 class="section-title" data-en="Let's build something useful." data-id="Mari bangun sesuatu yang bermanfaat.">Let's build something useful.</h2>
-        <p class="section-desc" data-en="Have a project, opportunity, or idea to discuss? I'm always happy to connect." data-id="Punya proyek, peluang, atau ide yang ingin didiskusikan? Saya selalu senang terhubung.">
-          Have a project, opportunity, or idea to discuss? I'm always happy to connect.
+        <p class="section-desc" data-en="Open to professional opportunities, collaborations, and interesting projects — feel free to reach out anytime." data-id="Terbuka untuk peluang profesional, kolaborasi, dan proyek menarik — silakan hubungi saya kapan saja.">
+          Open to professional opportunities, collaborations, and interesting projects — feel free to reach out anytime.
         </p>
       </div>
 
-      <div class="contact-grid">
-        <div class="contact-copy reveal">
-          <p data-en="I'm open to professional opportunities, collaborations, and interesting projects. The fastest way to reach me is by email or LinkedIn." data-id="Saya terbuka untuk peluang profesional, kolaborasi, maupun proyek menarik. Cara tercepat menghubungi saya adalah melalui email atau LinkedIn.">
-            I'm open to professional opportunities, collaborations, and interesting projects. The fastest way to reach me is by email or LinkedIn.
-          </p>
-          <div class="contact-cards">
-            <a class="contact-card" href="mailto:persolna1243@gmail.com">
-              <div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7l9 7 9-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/></svg></div>
-              <div>
-                <span class="contact-label">Email</span>
-                <span class="contact-value">persolna1243@gmail.com</span>
-              </div>
-            </a>
-            <a class="contact-card" href="https://www.linkedin.com/in/gharyn-s/" target="_blank" rel="noopener">
-              <div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9v9M6 6v.01M10 18v-5.5c0-1.5 1-2.5 2.5-2.5S15 11 15 12.5V18M10 9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-              <div>
-                <span class="contact-label">LinkedIn</span>
-                <span class="contact-value">linkedin.com/in/gharyn-s</span>
-              </div>
-            </a>
-            <a class="contact-card" href="https://github.com/gharynsl123" target="_blank" rel="noopener">
-              <div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 19c-4 1-4-2-6-2m12 4v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.6a5.1 5.1 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5S17.6.5 15 2.3a12.8 12.8 0 0 0-6 0C6.4.5 5.3.8 5.3.8a4.8 4.8 0 0 0-.1 3.5A5.1 5.1 0 0 0 3.8 8c0 5.1 3.1 6.3 6.1 6.6a3.4 3.4 0 0 0-.9 2.6V21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              <div>
-                <span class="contact-label">GitHub</span>
-                <span class="contact-value">github.com/gharynsl123</span>
-              </div>
-            </a>
-            <div class="contact-card static">
-              <div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.7" stroke="currentColor" stroke-width="1.7"/></svg></div>
-              <div>
-                <span class="contact-label" data-en="Location" data-id="Lokasi">Location</span>
-                <span class="contact-value">Bekasi, West Java, Indonesia</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="contact-profile reveal delay-1">
+        <img id="contactAvatar" src="https://avatars.githubusercontent.com/u/57610449?v=4" alt="Ananda Gharyn Sinulingga" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')" />
+        <div class="contact-profile-fallback" aria-hidden="true">AG</div>
+      </div>
 
-        <div class="contact-form reveal delay-1">
-          <h3 class="form-title" data-en="Send a message" data-id="Kirim pesan">Send a message</h3>
-          <p class="form-sub" data-en="Fill in the details below and send your message." data-id="Isi detail di bawah lalu kirim pesan Anda.">Fill in the details below and send your message.</p>
-          <form id="contactForm" novalidate>
-            <div class="honey-field" aria-hidden="true">
-              <label for="_honey">Leave empty</label>
-              <input id="_honey" name="_honey" type="text" tabindex="-1" autocomplete="off" />
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="name" data-en="Name" data-id="Nama">Name</label>
-                <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
-              </div>
-              <div class="field">
-                <label for="email" data-en="Email" data-id="Email">Email</label>
-                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
-              </div>
-            </div>
-            <div class="field">
-              <label for="subject" data-en="Subject" data-id="Subjek">Subject</label>
-              <input id="subject" name="subject" type="text" placeholder="Project inquiry" required />
-            </div>
-            <div class="field">
-              <label for="message" data-en="Message" data-id="Pesan">Message</label>
-              <textarea id="message" name="message" placeholder="Hi Gharyn, I'd like to talk about..." required></textarea>
-            </div>
-            <button class="form-submit" id="formSubmitBtn" type="submit" data-en="Send Message" data-id="Kirim Pesan">Send Message</button>
-            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-            <p class="form-note">
-              <span data-en="Or write directly to " data-id="Atau kirim langsung ke ">Or write directly to </span><a href="mailto:persolna1243@gmail.com" style="color:var(--teal); font-weight:600;">persolna1243@gmail.com</a>
-              <button class="copy-email" id="copyEmailBtn" type="button" data-en="Copy" data-id="Salin">Copy</button>
-            </p>
-          </form>
+      <div class="contact-circles reveal delay-2">
+        <a class="contact-item" href="mailto:persolna1243@gmail.com">
+          <div class="contact-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 7l9 7 9-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/></svg>
+          </div>
+          <div>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">persolna1243@gmail.com</span>
+          </div>
+        </a>
+
+        <a class="contact-item" href="https://www.linkedin.com/in/gharyn-s/" target="_blank" rel="noopener">
+          <div class="contact-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 9v9M6 6v.01M10 18v-5.5c0-1.5 1-2.5 2.5-2.5S15 11 15 12.5V18M10 9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">linkedin.com/in/gharyn-s</span>
+          </div>
+        </a>
+
+        <a class="contact-item" href="https://github.com/gharynsl123" target="_blank" rel="noopener">
+          <div class="contact-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M9 19c-4 1-4-2-6-2m12 4v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.6a5.1 5.1 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5S17.6.5 15 2.3a12.8 12.8 0 0 0-6 0C6.4.5 5.3.8 5.3.8a4.8 4.8 0 0 0-.1 3.5A5.1 5.1 0 0 0 3.8 8c0 5.1 3.1 6.3 6.1 6.6a3.4 3.4 0 0 0-.9 2.6V21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">github.com/gharynsl123</span>
+          </div>
+        </a>
+
+        <div class="contact-item">
+          <div class="contact-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.7" stroke="currentColor" stroke-width="1.7"/></svg>
+          </div>
+          <div>
+            <span class="contact-label" data-en="Location" data-id="Lokasi">Location</span>
+            <span class="contact-value">Bekasi, Indonesia</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1320,6 +1283,10 @@
         <a href="https://github.com/gharynsl123" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/gharyn-s/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="mailto:persolna1243@gmail.com">Email</a>
+        <a class="back-to-top" id="backToTop" href="#hero" aria-label="Back to top">
+          <span data-en="Back to top" data-id="Kembali ke atas">Back to top</span>
+          <span aria-hidden="true">↑</span>
+        </a>
       </div>
     </div>
   </footer>
@@ -1419,14 +1386,6 @@
         const value = el.getAttribute('data-' + lang);
         if (value !== null) el.textContent = value;
       });
-      const placeholders = {
-        en: { name: 'Your name', email: 'you@example.com', subject: 'Project inquiry', message: "Hi Gharyn, I'd like to talk about..." },
-        id: { name: 'Nama Anda', email: 'nama@email.com', subject: 'Diskusi proyek', message: 'Halo Gharyn, saya ingin berdiskusi tentang...' }
-      };
-      $('#name').placeholder = placeholders[lang].name;
-      $('#email').placeholder = placeholders[lang].email;
-      $('#subject').placeholder = placeholders[lang].subject;
-      $('#message').placeholder = placeholders[lang].message;
       updateStory(activeStoryStep);
       if (allRepos.length) renderProjectCounts();
     }
@@ -1758,6 +1717,10 @@
       } catch (_) {}
 
       allRepos = normalizeRepos(repos, starredSet);
+      const contactAvatar = $('#contactAvatar');
+      if (contactAvatar && profile && profile.avatar_url) {
+        contactAvatar.src = profile.avatar_url;
+      }
       const stat = $('#repoCountStat');
       const total = profile && typeof profile.public_repos === 'number' ? profile.public_repos : allRepos.length;
       if (stat.dataset.count) {
@@ -1780,121 +1743,15 @@
     });
 
     // ==========================================================
-    // CONTACT FORM — no secret tokens in frontend
-    // Providers: mailto (default, zero setup), formspree, web3forms, custom
+    // BACK TO TOP (smooth)
     // ==========================================================
-    const form = $('#contactForm');
-    const formStatus = $('#formStatus');
-    const submitBtn = $('#formSubmitBtn');
-    const copyEmailBtn = $('#copyEmailBtn');
-
-    function showFormStatus(type, message) {
-      formStatus.className = 'form-status show ' + type;
-      formStatus.innerHTML = message;
+    const backToTop = $('#backToTop');
+    if (backToTop) {
+      backToTop.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
     }
-
-    function statusActionsHTML() {
-      const email = escapeHTML(CONFIG.contactEmail);
-      return `<div class="status-actions">
-        <a href="mailto:${email}">${currentLang === 'id' ? 'Buka Email' : 'Open Email'}</a>
-        <button type="button" data-copy-email>${currentLang === 'id' ? 'Salin alamat email' : 'Copy email address'}</button>
-      </div>`;
-    }
-
-    formStatus.addEventListener('click', async (e) => {
-      if (!e.target.matches('[data-copy-email]')) return;
-      try {
-        await navigator.clipboard.writeText(CONFIG.contactEmail);
-        e.target.textContent = currentLang === 'id' ? 'Tersalin ✓' : 'Copied ✓';
-      } catch (_) {
-        e.target.textContent = CONFIG.contactEmail;
-      }
-    });
-
-    copyEmailBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(CONFIG.contactEmail);
-        copyEmailBtn.textContent = currentLang === 'id' ? 'Tersalin ✓' : 'Copied ✓';
-        setTimeout(() => { copyEmailBtn.textContent = currentLang === 'id' ? 'Salin' : 'Copy'; }, 2000);
-      } catch (_) {
-        window.location.href = `mailto:${CONFIG.contactEmail}`;
-      }
-    });
-
-    function openMailClient(name, email, subject, message) {
-      const body = `Hi Gharyn,\n\n${message}\n\n---\nName: ${name}\nEmail: ${email}`;
-      const url = `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      showFormStatus('info', (currentLang === 'id'
-        ? 'Membuka aplikasi email Anda dengan pesan yang sudah terisi. Jika tidak terbuka, gunakan tombol di bawah:'
-        : 'Opening your email app with the message pre-filled. If it does not open, use the buttons below:') + statusActionsHTML());
-      window.location.href = url;
-    }
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = $('#name').value.trim();
-      const email = $('#email').value.trim();
-      const subject = $('#subject').value.trim();
-      const message = $('#message').value.trim();
-      const honey = $('#_honey').value.trim();
-
-      if (honey) return; // spam bot
-      if (!name || !email || !subject || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showFormStatus('error', currentLang === 'id'
-          ? 'Mohon isi semua kolom dengan alamat email yang valid.'
-          : 'Please fill in all fields with a valid email address.');
-        return;
-      }
-
-      const provider = (CONFIG.formProvider || 'mailto').toLowerCase();
-
-      // Default: reliable mailto flow, zero third-party dependency, zero secrets
-      if (provider === 'mailto' || !CONFIG.formEndpoint) {
-        openMailClient(name, email, subject, message);
-        return;
-      }
-
-      let endpoint = CONFIG.formEndpoint;
-      const payload = { name, email, subject, message };
-      const headers = { Accept: 'application/json', 'Content-Type': 'application/json' };
-
-      if (provider === 'web3forms') {
-        endpoint = 'https://api.web3forms.com/submit';
-        payload.access_key = CONFIG.formAccessKey || '';
-        payload.subject = `Portfolio: ${subject}`;
-      } else if (provider === 'formspree') {
-        headers['Accept'] = 'application/json';
-        payload._subject = `Portfolio: ${subject}`;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = currentLang === 'id' ? 'Mengirim...' : 'Sending...';
-      showFormStatus('info', currentLang === 'id' ? 'Mengirim pesan...' : 'Sending your message...');
-
-      try {
-        const res = await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify(payload) });
-        const data = await res.json().catch(() => ({}));
-
-        const ok = res.ok && (data.ok === true || data.success === true || data.success === 'true');
-        if (ok) {
-          form.reset();
-          showFormStatus('success', currentLang === 'id'
-            ? 'Pesan berhasil terkirim! Terima kasih, saya akan segera membalas.'
-            : 'Message sent successfully! Thanks — I\'ll get back to you soon.');
-        } else {
-          const detail = (data.message || (Array.isArray(data.errors) && data.errors[0] && data.errors[0].message) || `HTTP ${res.status}`);
-          throw new Error(escapeHTML(String(detail)));
-        }
-      } catch (err) {
-        showFormStatus('error', (currentLang === 'id'
-          ? 'Pengiriman otomatis gagal (' + err.message + '). Anda tetap bisa menghubungi saya lewat:'
-          : 'Automatic delivery failed (' + err.message + '). You can still reach me via:') + statusActionsHTML());
-        console.error('Form error:', err);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = currentLang === 'id' ? 'Kirim Pesan' : 'Send Message';
-      }
-    });
 
     // ------------------ INIT ------------------
     $('#year').textContent = new Date().getFullYear();
